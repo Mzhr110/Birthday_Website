@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My NINI JAAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff7eb3;
+            --secondary: #8b5cf6;
+            --accent: #00f2fe;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --nini-glow: rgba(255, 126, 179, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Animated Liquid Background --- */
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(at 0% 0%, rgba(255, 126, 179, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(5, 5, 5, 1) 0px, transparent 100%);
+            filter: blur(40px);
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 126, 179, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        #custom-cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            transition: transform 0.1s ease;
+        }
+
+        /* --- NINI Typography Style --- */
+        .nini-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 5.5rem;
+            letter-spacing: 12px;
+            display: block;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to bottom, #fff 40%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px var(--nini-glow));
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* --- Bento Card System --- */
+        .main-stage {
+            position: relative;
+            width: 90%;
+            max-width: 550px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 4rem 2rem;
+            text-align: center;
+            display: none;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            transform-style: preserve-3d;
+        }
+
+        .card.active {
+            display: block;
+            animation: cardEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: rotateX(-10deg) translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: rotateX(0) translateY(0) scale(1); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        p {
+            font-weight: 300;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.5px;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .primary-btn {
+            background: white;
+            color: black;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-5px);
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 15px 30px rgba(255, 126, 179, 0.4);
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.4;
+            animation: floatUpDown 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0; left: 0; pointer-events: none; z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+    <div class="cursor-glow" id="glow"></div>
+    <div class="mesh-gradient"></div>
+    <canvas id="canvas"></canvas>
+
+    <div class="main-stage">
+        <div class="card active" id="scene1">
+            <div class="heart-float" style="top: -20px; right: 20px;">💖</div>
+            <div class="nini-title">NINI</div>
+            <h1>A Special Moment.</h1>
+            <p>Today is a masterpiece because it's the day you were born. Ready to celebrate your magic?</p>
+            <button class="primary-btn" onclick="showScene(2)">Open My Heart</button>
+        </div>
+
+        <div class="card" id="scene2">
+            <div class="heart-float" style="top: -20px; left: 20px;">✨</div>
+            <h1>For You, My Love.</h1>
+            <p>You are the melody in my favorite song and the light in my quietest moments. My world is infinitely more beautiful with you by my side.</p>
+            <button class="primary-btn" onclick="showScene(3)">The Big Wish</button>
+        </div>
+
+        <div class="card" id="scene3">
+            <div class="nini-title" style="font-size: 2.5rem; letter-spacing: 5px;">Happy Birthday NINI JAAN</div>
+            <p>May your year be as radiant as your smile. I promise to be there for every second of it, today and always.</p>
+            <button class="primary-btn" onclick="celebrate()">Make a Wish</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function showScene(id) {
+            document.querySelectorAll('.card').forEach(c => {
+                c.style.opacity = '0';
+                setTimeout(() => c.classList.remove('active'), 300);
+            });
+            setTimeout(() => {
+                const next = document.getElementById('scene' + id);
+                next.classList.add('active');
+                next.style.opacity = '1';
+            }, 400);
+        }
+
+        const cursor = document.getElementById('custom-cursor');
+        const glow = document.getElementById('glow');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        function celebrate() {
+            const duration = 10 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+
+                confetti({
+                    particleCount: 40,
+                    startVelocity: 30,
+                    spread: 360,
+                    origin: { x: Math.random(), y: Math.random() - 0.2 },
+                    colors: ['#ff7eb3', '#8b5cf6', '#ffffff']
+                });
+            }, 250);
+
+            const btn = document.querySelector('#scene3 .primary-btn');
+            btn.innerHTML = "I Love You Forever";
+            btn.style.background = "linear-gradient(45deg, #ff7eb3, #8b5cf6)";
+        }
+    </script>
+</body>
+</html>
